@@ -1,0 +1,20 @@
+import os
+import sys
+from pathlib import Path
+
+PROJECT_HOME = Path("/home/YOUR_USERNAME/ai-farm")
+if str(PROJECT_HOME) not in sys.path:
+    sys.path.insert(0, str(PROJECT_HOME))
+
+os.environ["FLASK_ENV"] = "production"
+os.environ["SECRET_KEY"] = "REPLACE_WITH_A_RANDOM_SECRET"
+os.environ["DATABASE_URL"] = (
+    f"sqlite:///{PROJECT_HOME / 'instance' / 'agro_ai.db'}"
+)
+os.environ["UPLOAD_FOLDER"] = str(PROJECT_HOME / "uploads")
+os.environ["SESSION_COOKIE_SECURE"] = "true"
+
+if os.environ["SECRET_KEY"] == "REPLACE_WITH_A_RANDOM_SECRET":
+    raise RuntimeError("Set a unique SECRET_KEY in the PythonAnywhere WSGI file.")
+
+from app import app as application

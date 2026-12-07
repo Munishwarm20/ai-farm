@@ -7,7 +7,7 @@ AGRO AI is a modular Flask web application for authenticated farm records, crop 
 ## Requirements
 
 - Python 3.10 or later
-- MySQL 8+ for a MySQL deployment (SQLite is used by default for a quick local run)
+- MySQL 8+ for a MySQL deployment (SQLite is used by default for local development and the PythonAnywhere free-tier example)
 - Optional: OpenWeather API key, an OpenAI-compatible chat API key, and a trained Keras image-classification model
 
 ## Install and run in VS Code
@@ -44,20 +44,26 @@ Run the focused automated checks:
 pytest -q
 ```
 
-## Deploy on Render
+## Deploy on PythonAnywhere
 
-The included [render.yaml](./render.yaml) describes a public Python web service and its health check. Render's free web service filesystem is temporary, so configure an **external persistent MySQL database** before deploying; Render does not provide a managed MySQL database in this blueprint. Create a database with a MySQL provider, then use its TLS-enabled connection URL in the Render `DATABASE_URL` environment variable:
+PythonAnywhere hosts Flask applications through its Web tab and a WSGI configuration file. See the [official Flask deployment guide](https://help.pythonanywhere.com/pages/Flask/). The example [pythonanywhere_wsgi.py.example](./pythonanywhere_wsgi.py.example) is a template for the WSGI file created by PythonAnywhere; it is not a standalone server command.
 
-```text
-mysql+pymysql://USER:PASSWORD@HOST:PORT/DATABASE?charset=utf8mb4
-```
+1. Create a PythonAnywhere account and a **Manual Configuration** web app using Python 3.13.
+2. In a Bash console, clone this public repository and install its dependencies:
 
-1. Create a **public** GitHub repository and push this project. `.env`, databases, virtual environments, caches and uploaded files are excluded by `.gitignore`.
-2. In Render, choose **New → Blueprint**, connect the repository, and deploy the detected `render.yaml`.
-3. Set the required `DATABASE_URL` to your MySQL provider's connection string. Render generates `SECRET_KEY`; optional weather/chat keys can be added in the service environment settings.
-4. Wait for `/health` to pass, then open the Render service's `onrender.com` URL and register an account.
+   ```bash
+   git clone https://github.com/Munishwarm20/ai-farm.git
+   cd ai-farm
+   mkvirtualenv --python=/usr/bin/python3.13 agro-ai
+   pip install -r requirements.txt
+   ```
 
-The Render free web service may sleep when idle and cold-start on the next visit. Uploaded leaf images on the included `/tmp` path are temporary and are not retained across restarts. Add a paid persistent disk or object storage before relying on image retention. Do not put database/API credentials in the public repository or chat.
+3. In the Web tab, set the source directory to `/home/YOUR_USERNAME/ai-farm` and the virtualenv to `/home/YOUR_USERNAME/.virtualenvs/agro-ai`.
+4. Open the WSGI configuration file linked from the Web tab. Replace its contents with the example file, then replace `YOUR_USERNAME` with your PythonAnywhere username and `REPLACE_WITH_A_RANDOM_SECRET` with a unique value generated privately (for example, `python -c "import secrets; print(secrets.token_hex(32))"`). Never commit the edited WSGI file or share the secret.
+5. The example uses SQLite in the persistent home directory for the smallest deployment. PythonAnywhere's managed MySQL is available only to eligible paid accounts or qualifying legacy free accounts; see [PythonAnywhere's MySQL guide](https://help.pythonanywhere.com/pages/UsingMySQL/). If MySQL is available on your account, replace `DATABASE_URL` in the WSGI file with the provider's `mysql+pymysql://...` connection URL.
+6. Save the WSGI file, reload the web app, and verify `https://YOUR_USERNAME.pythonanywhere.com/health` returns `{"status":"ok"}`. The public home page is `https://YOUR_USERNAME.pythonanywhere.com`.
+
+To publish later code changes, run `git pull` in the Bash console and reload the web app. Keep database and uploaded files outside version control. The `uploads` directory is persistent under this example, but set appropriate retention and access controls before using real farmer data.
 
 ## Optional integrations
 
@@ -93,6 +99,8 @@ Install a compatible TensorFlow build separately for your operating system/Pytho
 ```text
 app.py                    Flask app factory, error handlers and extensions
 config.py                 Environment and database configuration
+pythonanywhere_wsgi.py.example
+                          WSGI configuration template for PythonAnywhere
 database/models.py        SQLAlchemy account and farm-record tables
 routes/auth.py            Account registration, login and logout
 routes/main.py            Dashboard and authenticated JSON/report endpoints
