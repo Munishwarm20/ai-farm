@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Grow smarter{% endblock %}
+{% block body %}
+<main class="landing">
+  <nav class="landing-nav"><a class="brand" href="{{ url_for('main.home') }}"><span class="brand-mark">a</span> agro<span>ai</span></a><div><a href="{{ url_for('auth.login') }}" class="nav-login">Log in</a><a href="{{ url_for('auth.register') }}" class="button button-green">Create account</a></div></nav>
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow"><i></i> INTELLIGENCE FOR EVERY FIELD</span><h1>Better decisions.<br><em>Healthier harvests.</em></h1><p>Bring your farm data, forecasts and practical AI tools together — so every growing season starts with more confidence.</p><div class="hero-actions"><a class="button button-green button-large" href="{{ url_for('auth.register') }}">Get started <span>↗</span></a><a class="text-link" href="{{ url_for('auth.login') }}">Already have an account <span>→</span></a></div><div class="hero-trust"><span class="trust-icon">✳</span> Tools for a more informed growing season</div></div>
+    <div class="hero-visual"><div class="hero-photo"></div><div class="visual-card visual-weather"><span class="weather-sun">☀</span><div><small>FIELD INSIGHT</small><strong>See the whole growing picture</strong></div></div><div class="visual-card visual-note"><span class="note-icon">↗</span><div><small>YOUR NEXT STEP</small><strong>Know your soil before you sow.</strong></div></div><div class="visual-stamp">GROW<br>WITH<br>INSIGHT</div></div>
+  </section>
+  <section class="landing-features"><div><span>01</span><strong>Understand your field</strong><small>Soil-based crop guidance</small></div><div><span>02</span><strong>Stay one step ahead</strong><small>Weather-aware decisions</small></div><div><span>03</span><strong>Learn from every season</strong><small>Yield and irrigation insights</small></div></section>
+  <footer class="landing-footer">AGRO AI <span>·</span> A smarter way to grow</footer>
+</main>
+{% endblock %}

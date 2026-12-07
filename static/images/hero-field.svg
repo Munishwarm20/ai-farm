@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-label="Illustrated rolling green farm fields at sunrise">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#d8e6d0"/>
+      <stop offset="1" stop-color="#f0dfba"/>
+    </linearGradient>
+    <linearGradient id="hillBack" x2="0" y2="1">
+      <stop stop-color="#a8bd87"/>
+      <stop offset="1" stop-color="#718f63"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x2="0" y2="1">
+      <stop stop-color="#78975d"/>
+      <stop offset="1" stop-color="#365e3e"/>
+    </linearGradient>
+    <linearGradient id="field" x2="0" y2="1">
+      <stop stop-color="#74914f"/>
+      <stop offset="1" stop-color="#294f37"/>
+    </linearGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="1000" fill="url(#sky)"/>
+  <circle cx="855" cy="225" r="118" fill="#f3d996" opacity=".8"/>
+  <ellipse cx="850" cy="315" rx="190" ry="32" fill="#f8e8c5" opacity=".45" filter="url(#soft)"/>
+  <path d="M0 495 150 365l124 103 196-225 193 224 160-159 153 126 116-102 108 95v220H0Z" fill="#b3c59a" opacity=".7"/>
+  <path d="M0 548c168-89 284-92 440-36 129 47 247 26 355-30 143-75 267-71 405 12v506H0Z" fill="url(#hillBack)"/>
+  <path d="M0 620c142-95 314-113 457-57 157 61 277 105 424 28 125-65 212-72 319-13v422H0Z" fill="url(#hillFront)"/>
+  <path d="M0 729c189-120 367-117 536-35 117 57 208 101 335 57 149-52 230-58 329-16v265H0Z" fill="url(#field)"/>
+  <g fill="none" stroke="#cfdaa5" stroke-width="5" opacity=".56">
+    <path d="M-70 795c215-112 379-111 554-21 139 71 231 111 370 65 150-50 237-57 427-4"/>
+    <path d="M-75 852c219-112 396-105 575-15 145 73 242 109 385 62 151-50 248-51 411 1"/>
+    <path d="M-75 914c230-111 414-102 598-11 149 73 249 105 397 57 147-48 247-44 379 7"/>
+    <path d="M-75 976c239-109 433-97 621-8 153 72 257 100 408 51 142-46 239-37 366 12"/>
+  </g>
+  <g fill="#e1e9bd" opacity=".9">
+    <path d="M220 582c-2-42-21-66-43-77 31 0 49 19 53 48 10-28 34-40 61-36-28 17-44 38-45 65h-26Z"/>
+    <path d="M708 645c0-36-17-57-37-67 27 0 42 17 45 42 9-24 29-34 52-30-24 14-38 32-39 55h-21Z"/>
+    <path d="M975 594c-1-32-15-50-33-59 24 0 37 15 40 37 8-21 25-30 46-26-21 13-34 28-35 48h-18Z"/>
+  </g>
+</svg>
